@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Оформление заказа</h1>
+    
+    <div class="checkout-grid">
+        <div class="checkout-form">
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="form-group">
+                    <label class="form-label">{{ form.name.label }}</label>
+                    {{ form.name(class="form-control", placeholder="Иван Иванов") }}
+                    {% if form.name.errors %}
+                        <div style="color: #ef4444;">{{ form.name.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">{{ form.phone.label }}</label>
+                    {{ form.phone(class="form-control", placeholder="+7 (999) 123-45-67") }}
+                    {% if form.phone.errors %}
+                        <div style="color: #ef4444;">{{ form.phone.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">{{ form.email.label }}</label>
+                    {{ form.email(class="form-control", placeholder="example@mail.com") }}
+                    {% if form.email.errors %}
+                        <div style="color: #ef4444;">{{ form.email.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">{{ form.address.label }}</label>
+                    {{ form.address(class="form-control", placeholder="Город, улица, дом, квартира", rows=3) }}
+                    {% if form.address.errors %}
+                        <div style="color: #ef4444;">{{ form.address.errors[0] }}</div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-large">Подтвердить заказ</button>
+            </form>
+        </div>
+        
+        <div class="checkout-summary">
+            <h3 style="margin-bottom: 20px;">Ваш заказ</h3>
+            
+            {% for item in cart_items %}
+            <div class="summary-item">
+                <span>{{ item.product.name }} x{{ item.quantity }}</span>
+                <span>{{ item.product.price * item.quantity }} ₽</span>
+            </div>
+            {% endfor %}
+            
+            <div class="summary-total">
+                <span>Итого:</span>
+                <span>{{ total }} ₽</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

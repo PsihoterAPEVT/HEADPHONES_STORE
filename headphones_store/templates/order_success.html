@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ оформлен{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center; padding: 80px 0;">
+    <div style="font-size: 80px; margin-bottom: 30px;">✅</div>
+    <h1 style="margin-bottom: 20px;">Спасибо за заказ!</h1>
+    <p style="font-size: 18px; margin-bottom: 30px;">Номер вашего заказа: <strong>{{ order.order_number }}</strong></p>
+    <p style="color: #a1a1aa; margin-bottom: 40px;">Мы свяжемся с вами в ближайшее время для подтверждения.</p>
+    <a href="/" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endblock %}

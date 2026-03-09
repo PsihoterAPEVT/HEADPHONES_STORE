@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Главная{% endblock %} | SWILL Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="/" class="logo">SWILL STORE <span>техника и аксессуары</span></a>
+            
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/category/headphones" class="nav-link">Наушники</a>
+                <a href="/category/speakers" class="nav-link">Колонки</a>
+                <a href="/category/headsets" class="nav-link">Гарнитуры</a>
+                <a href="/search" class="nav-link">Поиск</a>
+                
+                <a href="/cart" class="cart-icon">
+                    🛒
+                    {% set cart = session.get('cart', []) %}
+                    {% if cart %}
+                        <span class="cart-count">{{ cart|length }}</span>
+                    {% endif %}
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-title">SWILL STORE</h3>
+                    <p>Стильная техника для настоящих ценителей звука</p>
+                </div>
+                <div>
+                    <h3 class="footer-title">Категории</h3>
+                    <ul class="footer-links">
+                        <li><a href="/category/headphones">Наушники</a></li>
+                        <li><a href="/category/speakers">Колонки</a></li>
+                        <li><a href="/category/headsets">Гарнитуры</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">О нас</a></li>
+                        <li><a href="/delivery">Доставка</a></li>
+                        <li><a href="/contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 SWILL STORE. Все права защищены.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

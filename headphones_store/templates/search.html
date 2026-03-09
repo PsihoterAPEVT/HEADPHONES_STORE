@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Поиск товаров</h1>
+    
+    <form method="GET" action="/search" style="margin-bottom: 40px;">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Введите название..." class="form-control" style="flex: 1;">
+            <button type="submit" class="btn btn-primary">Найти</button>
+        </div>
+    </form>
+    
+    {% if query %}
+        <h2>Результаты поиска: "{{ query }}"</h2>
+        
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <img src="{{ url_for('static', filename='uploads/' + product.image_main) }}" alt="{{ product.name }}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">
+                        <a href="/product/{{ product.slug }}">{{ product.name }}</a>
+                    </h3>
+                    <div class="product-price">
+                        <span class="current-price">{{ product.price }} ₽</span>
+                    </div>
+                    <a href="/cart/add/{{ product.id }}" class="btn btn-primary">В корзину</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Ничего не найдено. Попробуйте изменить запрос.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

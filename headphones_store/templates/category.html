@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">{{ category.name }}</h1>
+    
+    {% if products %}
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='uploads/' + product.image_main) }}" alt="{{ product.name }}" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="/product/{{ product.slug }}">{{ product.name }}</a>
+                </h3>
+                <div class="product-price">
+                    <span class="current-price">{{ product.price }} ₽</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ product.old_price }} ₽</span>
+                    {% endif %}
+                </div>
+                <a href="/cart/add/{{ product.id }}" class="btn btn-primary">В корзину</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>В этой категории пока нет товаров</p>
+    {% endif %}
+</div>
+{% endblock %}

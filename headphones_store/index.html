@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ГЕРОЙ СЕКЦИЯ -->
+<section class="hero">
+    <div class="container hero-content">
+        <div class="animate-on-scroll">
+            <h1 class="hero-title">
+                Погрузись в <span class="hero-title-gradient">мир звука</span>
+            </h1>
+            <p class="hero-text">
+                Премиальные наушники и аудиотехника для тех, кто ценит качество.
+                Стильный дизайн, мощный звук, доступные цены.
+            </p>
+            <a href="/category/headphones" class="btn btn-primary btn-large">Смотреть каталог</a>
+        </div>
+        <div class="animate-on-scroll">
+            <img src="{{ url_for('static', filename='uploads/hero.jpg') }}" alt="Hero" class="hero-image">
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- КАТЕГОРИИ -->
+    <h2 class="section-title">Категории</h2>
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="/category/{{ category.slug }}" class="category-card animate-on-scroll">
+            <img src="{{ url_for('static', filename='uploads/' + category.image) }}" alt="{{ category.name }}" class="category-image">
+            <div class="category-content">
+                <h3 class="category-name">{{ category.name }}</h3>
+                <p class="category-count">{{ category.products|length }} товаров</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- РЕКОМЕНДУЕМЫЕ ТОВАРЫ -->
+    <h2 class="section-title">Рекомендуем</h2>
+    <div class="products-grid">
+        {% for product in featured %}
+        <div class="product-card animate-on-scroll">
+            <div class="product-badge hit">ХИТ</div>
+            <img src="{{ url_for('static', filename='uploads/' + product.image_main) }}" alt="{{ product.name }}" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="/product/{{ product.slug }}">{{ product.name }}</a>
+                </h3>
+                <div class="product-price">
+                    <span class="current-price">{{ product.price }} ₽</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ product.old_price }} ₽</span>
+                    {% endif %}
+                </div>
+                <a href="/cart/add/{{ product.id }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">В корзину</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- НОВИНКИ -->
+    <h2 class="section-title">Новинки</h2>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card animate-on-scroll">
+            <img src="{{ url_for('static', filename='uploads/' + product.image_main) }}" alt="{{ product.name }}" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">
+                    <a href="/product/{{ product.slug }}">{{ product.name }}</a>
+                </h3>
+                <div class="product-price">
+                    <span class="current-price">{{ product.price }} ₽</span>
+                </div>
+                <a href="/cart/add/{{ product.id }}" class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">В корзину</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

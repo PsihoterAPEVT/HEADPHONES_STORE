@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Корзина</h1>
+    
+    {% if cart_items %}
+    <div class="cart-page">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <div class="cart-product">
+                            <img src="{{ url_for('static', filename='uploads/' + item.product.image_main) }}" alt="{{ item.product.name }}" class="cart-product-image">
+                            <span>{{ item.product.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ item.product.price }} ₽</td>
+                    <td>
+                        <div class="cart-quantity">
+                            <a href="/cart/update/{{ item.product.id }}/{{ item.quantity - 1 }}" class="quantity-btn">-</a>
+                            <span>{{ item.quantity }}</span>
+                            <a href="/cart/update/{{ item.product.id }}/{{ item.quantity + 1 }}" class="quantity-btn">+</a>
+                        </div>
+                    </td>
+                    <td>{{ item.product.price * item.quantity }} ₽</td>
+                    <td>
+                        <a href="/cart/remove/{{ item.product.id }}" style="color: #ef4444; text-decoration: none;">✕</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="cart-total">
+            <h3>Итого: <span class="cart-total-amount">{{ total }} ₽</span></h3>
+            <a href="/checkout" class="btn btn-primary btn-large" style="margin-top: 20px;">Оформить заказ</a>
+        </div>
+    </div>
+    {% else %}
+    <p>Ваша корзина пуста. <a href="/">Перейти к покупкам</a></p>
+    {% endif %}
+</div>
+{% endblock %}
